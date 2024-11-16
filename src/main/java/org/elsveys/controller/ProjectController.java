@@ -1,8 +1,9 @@
 package org.elsveys.controller;
 
-import org.elsveys.dto.OverdueTaskDTO;
+import org.elsveys.dto.view.ActiveTaskDTO;
+import org.elsveys.dto.view.OverdueTaskDTO;
 import org.elsveys.entity.Project;
-import org.elsveys.service.ProjectService;
+import org.elsveys.service.postgres.ProjectService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -11,8 +12,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/projects")
@@ -89,5 +88,11 @@ public class ProjectController {
     public ResponseEntity<List<OverdueTaskDTO>> getOverdueTasks(@PathVariable Integer id) {
         List<OverdueTaskDTO> tasks = projectService.getOverdueTasks(id);
         return ResponseEntity.ok(tasks);
+    }
+
+    @GetMapping("/{id}/active-tasks")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEAMLEAD')")
+    public ResponseEntity<List<ActiveTaskDTO>> getActiveTasks(@PathVariable Integer id) {
+        return ResponseEntity.ok(projectService.getAllActiveTasksFromProject(id));
     }
 }

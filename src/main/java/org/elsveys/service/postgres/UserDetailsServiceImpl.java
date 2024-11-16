@@ -1,7 +1,7 @@
-package org.elsveys.service;
+package org.elsveys.service.postgres;
 
 import org.elsveys.entity.Credentials;
-import org.elsveys.repository.CredentialsRepository;
+import org.elsveys.repository.jpa.CredentialsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;

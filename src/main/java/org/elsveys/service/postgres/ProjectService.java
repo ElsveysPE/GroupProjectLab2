@@ -1,22 +1,16 @@
-package org.elsveys.service;
+package org.elsveys.service.postgres;
 
 import jakarta.persistence.EntityManager;
-import org.elsveys.dto.OverdueTaskDTO;
+import org.elsveys.dto.view.ActiveTaskDTO;
+import org.elsveys.dto.view.OverdueTaskDTO;
 import org.elsveys.entity.Project;
-import org.elsveys.entity.User;
-import org.elsveys.enums.StatusTask;
-import org.elsveys.repository.ProjectRepository;
-import org.elsveys.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.elsveys.repository.jpa.ProjectRepository;
+import org.elsveys.repository.jpa.UserRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -100,5 +94,19 @@ public class ProjectService {
 
     public Integer getUserIdByUsername(String username) {
         return userRepository.findIdByUsername(username);
+    }
+
+    public List<ActiveTaskDTO> getAllActiveTasksFromProject(Integer id){
+        List<Object[]> rows = entityManager
+                .createNativeQuery("SELECT * FROM get_active_tasks_on_project(:id);")
+                .setParameter("id", id)
+                .getResultList();
+        return rows.stream()
+                .map(row -> new ActiveTaskDTO(
+                        (String) row[0],
+                        (String) row[1],
+                        (String) row[2],
+                        (String) row[3]
+                )).collect(Collectors.toList());
     }
 }

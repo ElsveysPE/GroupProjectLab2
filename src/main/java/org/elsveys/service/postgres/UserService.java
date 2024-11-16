@@ -1,15 +1,15 @@
-package org.elsveys.service;
+package org.elsveys.service.postgres;
 
 import jakarta.persistence.EntityManager;
-import org.elsveys.entity.Credentials;
+import org.elsveys.dto.view.ActiveUserDTO;
+import org.elsveys.dto.view.UserWorkloadDTO;
 import org.elsveys.entity.User;
-import org.elsveys.repository.CredentialsRepository;
-import org.elsveys.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.elsveys.repository.jpa.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -60,5 +60,31 @@ public class UserService {
     public User getUserByAlias(String alias) {
         return userRepository.findByCredentialsAlias(alias)
                 .orElseThrow(() -> new RuntimeException("User not found"));
+    }
+    public List<UserWorkloadDTO> getUserWorkload(){
+        List<Object[]> rows = entityManager
+                .createNativeQuery("SELECT username, specialization, task_name FROM user_workload;")
+                .getResultList();
+        return rows.stream()
+                .map(row -> new UserWorkloadDTO(
+                        (String) row[0],
+                        (String) row[1],
+                        (String) row[2]
+                ))
+                .collect(Collectors.toList());
+    }
+
+    public List<ActiveUserDTO> getActiveUsers(){
+        List<Object[]> rows = entityManager
+                .createNativeQuery("SELECT SELECT username, email, role, specialization FROM active_users;")
+                .getResultList();
+        return rows.stream()
+                .map(row -> new ActiveUserDTO(
+                        (String) row[0],
+                        (String) row[1],
+                        (String) row[2],
+                        (String) row[3]
+                ))
+                .collect(Collectors.toList());
     }
 }

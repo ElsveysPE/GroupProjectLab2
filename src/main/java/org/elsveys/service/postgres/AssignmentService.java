@@ -1,9 +1,8 @@
-package org.elsveys.service;
+package org.elsveys.service.postgres;
 
 import jakarta.persistence.EntityManager;
 import org.elsveys.entity.Assignment;
-import org.elsveys.repository.AssignmentRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.elsveys.repository.jpa.AssignmentRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

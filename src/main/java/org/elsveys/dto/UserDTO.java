@@ -1,5 +1,6 @@
 package org.elsveys.dto;
 
+import org.elsveys.document.UAL;
 import org.elsveys.entity.Assignment;
 import org.elsveys.entity.Credentials;
 import org.elsveys.entity.User;
@@ -15,6 +16,7 @@ public class UserDTO {
     private UserRole role;
     private String specialization;
     private List<TaskDTO> tasks;
+    private List<UAL> uals;
 
     public Integer getId() {
         return id;
@@ -70,5 +72,17 @@ public class UserDTO {
 
     public void addTask(TaskDTO task) {
         tasks.add(task);
+    }
+
+    public List<UAL> getUals() {
+        return uals;
+    }
+
+    public void addUAL(UAL ual){
+        uals.add(ual);
+    }
+
+    public void setUals(List<UAL> uals) {
+        this.uals = uals;
     }
 }

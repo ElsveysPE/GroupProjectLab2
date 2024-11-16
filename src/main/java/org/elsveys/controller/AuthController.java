@@ -2,7 +2,7 @@ package org.elsveys.controller;
 
 import org.elsveys.request.LoginRequest;
 import org.elsveys.request.RegistrationRequest;
-import org.elsveys.service.AuthService;
+import org.elsveys.service.auth.AuthService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.Map;

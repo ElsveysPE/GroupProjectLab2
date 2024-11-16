@@ -1,5 +1,7 @@
 package org.elsveys.dto;
 
+import org.elsveys.document.TaskClarification;
+import org.elsveys.document.TaskReport;
 import org.elsveys.entity.Assignment;
 import org.elsveys.enums.StatusTask;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -14,6 +16,8 @@ public class TaskDTO {
     private Integer projectId;
     private boolean deleted;
     private List<Assignment> assignments;
+    private List<TaskReport> reports;
+    private List<TaskClarification> clarifications;
 
     public Integer getId() {
         return id;
@@ -77,5 +81,33 @@ public class TaskDTO {
 
     public void setDeleted(boolean deleted) {
         this.deleted = deleted;
+    }
+
+    public List<TaskReport> getReports() {
+        return reports;
+    }
+    public void addReport(TaskReport report){
+        reports.add(report);
+    }
+    public void removeReport(TaskReport report){
+        reports.remove(report);
+    }
+
+    public void setReports(List<TaskReport> reports) {
+        this.reports = reports;
+    }
+
+    public List<TaskClarification> getClarifications() {
+        return clarifications;
+    }
+    public void addClarification(TaskClarification clarification){
+       clarifications.add(clarification);
+    }
+    public void removeClarification(TaskClarification clarification){
+        clarifications.remove(clarification);
+    }
+
+    public void setClarifications(List<TaskClarification> clarifications) {
+        this.clarifications = clarifications;
     }
 }

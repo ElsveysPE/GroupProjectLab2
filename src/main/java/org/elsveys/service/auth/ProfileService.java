@@ -1,10 +1,10 @@
 // ProfileService.java
-package org.elsveys.service;
+package org.elsveys.service.auth;
 
 import org.elsveys.dto.ProfileDTO;
 import org.elsveys.entity.Credentials;
 import org.elsveys.mapper.ProfileDTOMapper;
-import org.elsveys.repository.CredentialsRepository;
+import org.elsveys.repository.jpa.CredentialsRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

@@ -1,4 +1,4 @@
-package org.elsveys.repository;
+package org.elsveys.repository.jpa;
 
 import org.elsveys.entity.Assignment;
 import org.elsveys.entity.Project;

@@ -1,4 +1,4 @@
-package org.elsveys.dto;
+package org.elsveys.dto.view;
 
 import jakarta.persistence.ColumnResult;
 import jakarta.persistence.ConstructorResult;

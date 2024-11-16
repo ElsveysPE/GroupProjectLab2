@@ -1,15 +1,18 @@
 package org.elsveys.controller;
 
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import org.elsveys.document.TaskClarification;
+import org.elsveys.document.TaskReport;
 import org.elsveys.dto.ProfileDTO;
 import org.elsveys.dto.TaskDTO;
 import org.elsveys.entity.Assignment;
 import org.elsveys.entity.Task;
 import org.elsveys.entity.User;
 import org.elsveys.mapper.TaskDTOMapper;
-import org.elsveys.service.AssignmentService;
-import org.elsveys.service.ProfileService;
-import org.elsveys.service.UserService;
+import org.elsveys.service.mongo.TaskClarificationService;
+import org.elsveys.service.mongo.TaskReportService;
+import org.elsveys.service.postgres.AssignmentService;
+import org.elsveys.service.auth.ProfileService;
+import org.elsveys.service.postgres.UserService;
 import org.elsveys.util.JwtUtil;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,15 +28,20 @@ public class ProfileController {
     private final JwtUtil jwtUtil;
     private final UserService userService;
     private final AssignmentService assignmentService;
+    private final TaskReportService taskReportService;
+    private final TaskClarificationService taskClarificationService;
     private final TaskDTOMapper taskMapper;
 
     public ProfileController(ProfileService profileService, JwtUtil jwtUtil,
                              UserService userService, AssignmentService assignmentService,
+                             TaskReportService taskReportService, TaskClarificationService taskClarificationService,
                              TaskDTOMapper taskMapper) {
         this.profileService = profileService;
         this.jwtUtil = jwtUtil;
         this.userService = userService;
         this.assignmentService = assignmentService;
+        this.taskReportService = taskReportService;
+        this.taskClarificationService = taskClarificationService;
         this.taskMapper = taskMapper;
     }
 
@@ -65,19 +73,16 @@ public class ProfileController {
     public List<TaskDTO> getMyTasks(@RequestHeader("Authorization") String token) {
         String jwt = token.substring(7);
         String alias = jwtUtil.extractAlias(jwt);
-
-        // Get user by alias
-        User user = userService.getUserByAlias(alias); // You'll need this method
-
-        // Get assignments for this user
+        User user = userService.getUserByAlias(alias);
         List<Assignment> userAssignments = assignmentService.getAssignmentsOfUsers(user.getId());
-
-        // Convert to TaskDTOs
         List<CompletableFuture<TaskDTO>> taskFutures = userAssignments.stream()
                 .map(assignment -> CompletableFuture.supplyAsync(() -> {
                     Task task = assignment.getTask();
-                    List<Assignment> taskAssignments = assignmentService.getUserAssignments(task.getId());
-                    return taskMapper.toTaskDTO(task, taskAssignments);
+                    Integer taskId = task.getId();
+                    List<Assignment> taskAssignments = assignmentService.getUserAssignments(taskId);
+                    List<TaskReport> taskReports = taskReportService.getTaskReports(taskId);
+                    List<TaskClarification> taskClarifications = taskClarificationService.getTaskClarifications(taskId);
+                    return taskMapper.toTaskDTO(task, taskAssignments, taskReports, taskClarifications);
                 }))
                 .collect(Collectors.toList());
 

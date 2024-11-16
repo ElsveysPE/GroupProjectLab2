@@ -5,7 +5,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.elsveys.entity.Credentials;
-import org.elsveys.repository.CredentialsRepository;
+import org.elsveys.repository.jpa.CredentialsRepository;
 import org.elsveys.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -25,7 +25,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private JwtUtil jwtUtil;
 
     @Autowired
-    private CredentialsRepository credentialsRepository; // Add this
+    private CredentialsRepository credentialsRepository;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
@@ -41,14 +41,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 String role = jwtUtil.extractRole(token);
 
                 if (alias != null && !jwtUtil.isTokenExpired(token)) {
-                    // Get username from alias
                     Optional<Credentials> creds = credentialsRepository.findByAlias(alias);
                     if (creds.isPresent()) {
-                        String username = creds.get().getUser().getUsername();
 
                         UsernamePasswordAuthenticationToken authToken =
                                 new UsernamePasswordAuthenticationToken(
-                                        username,  // Use username instead of alias
+                                        alias,
                                         null,
                                         List.of(new SimpleGrantedAuthority("ROLE_" + role))
                                 );
@@ -56,7 +54,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     }
                 }
             } catch (Exception e) {
-                // Invalid token, continue without authentication
             }
         }
 

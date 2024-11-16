@@ -1,14 +1,16 @@
-package org.elsveys.service;
+package org.elsveys.service.postgres;
 
 import jakarta.persistence.EntityManager;
+import org.elsveys.dto.view.ActiveTaskDTO;
+import org.elsveys.dto.view.ActiveUserDTO;
 import org.elsveys.entity.Task;
-import org.elsveys.repository.TaskRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.elsveys.repository.jpa.TaskRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -52,5 +54,17 @@ public class TaskService {
 
     public List<Task> getAllProjectTasks(Integer projectId) {
         return taskRepository.findTasksByProjectId(projectId);
+    }
+    public List<ActiveTaskDTO> getAllActiveTasks(){
+        List<Object[]> rows = entityManager
+                .createNativeQuery("SELECT task_name, description, status, project_name FROM active_tasks;")
+                .getResultList();
+        return rows.stream()
+                .map(row -> new ActiveTaskDTO(
+                        (String) row[0],
+                        (String) row[1],
+                        (String) row[2],
+                        (String) row[3]
+                )).collect(Collectors.toList());
     }
 }

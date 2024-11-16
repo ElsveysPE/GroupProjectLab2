@@ -1,12 +1,11 @@
-package org.elsveys.service;
+package org.elsveys.service.auth;
 
 import org.elsveys.entity.Credentials;
 import org.elsveys.entity.User;
 import org.elsveys.enums.UserRole;
-import org.elsveys.repository.CredentialsRepository;
-import org.elsveys.repository.UserRepository;
+import org.elsveys.repository.jpa.CredentialsRepository;
+import org.elsveys.repository.jpa.UserRepository;
 import org.elsveys.util.JwtUtil;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

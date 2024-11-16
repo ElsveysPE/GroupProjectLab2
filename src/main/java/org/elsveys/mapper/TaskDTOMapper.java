@@ -1,5 +1,7 @@
 package org.elsveys.mapper;
 
+import org.elsveys.document.TaskClarification;
+import org.elsveys.document.TaskReport;
 import org.elsveys.dto.TaskDTO;
 import org.elsveys.dto.UserDTO;
 import org.elsveys.entity.Assignment;
@@ -13,7 +15,8 @@ import java.security.InvalidParameterException;
 import java.util.List;
 @Component
 public class TaskDTOMapper {
-    public TaskDTO toTaskDTO(Task task, List<Assignment> assignments){
+    public TaskDTO toTaskDTO(Task task, List<Assignment> assignments,
+                             List<TaskReport> taskReports, List<TaskClarification> taskClarifications){
         TaskDTO newTask = new TaskDTO();
         newTask.setId(task.getId());
         newTask.setName(task.getName());
@@ -22,6 +25,8 @@ public class TaskDTOMapper {
         newTask.setProjectId(task.getProject().getId());
         newTask.setDeleted(task.isDeleted());
         newTask.setAssignments(assignments);
+        newTask.setReports(taskReports);
+        newTask.setClarifications(taskClarifications);
         return newTask;
     }
 

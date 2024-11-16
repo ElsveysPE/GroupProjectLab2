@@ -1,17 +1,16 @@
 package org.elsveys.mapper;
 
+import org.elsveys.document.UAL;
 import org.elsveys.dto.TaskDTO;
 import org.elsveys.dto.UserDTO;
-import org.elsveys.entity.Credentials;
 import org.elsveys.entity.User;
-import org.elsveys.repository.UserRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Component
 public class UserDTOMapper {
-    public UserDTO toUserDTO(User user, List<TaskDTO> tasks){
+    public UserDTO toUserDTO(User user, List<TaskDTO> tasks, List<UAL> uals){
         UserDTO userDTO = new UserDTO();
         userDTO.setId(user.getId());
         userDTO.setName(user.getUsername());
@@ -19,6 +18,7 @@ public class UserDTOMapper {
         userDTO.setRole(user.getUserRole());
         userDTO.setSpecialization(user.getSpecialization());
         userDTO.setTasks(tasks);
+        userDTO.setUals(uals);
         return userDTO;
     }
 
