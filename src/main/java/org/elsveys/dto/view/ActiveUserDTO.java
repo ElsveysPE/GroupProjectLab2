@@ -1,4 +1,4 @@
-package org.elsveys.dto;
+package org.elsveys.dto.view;
 
 public class ActiveUserDTO {
     private String username;
@@ -6,11 +6,11 @@ public class ActiveUserDTO {
     private String role;
     private String specialization;
 
-    public ActiveUserDTO(Object[] row) {
-        this.username = (String) row[0];
-        this.email = (String) row[1];
-        this.role = (String) row[2];
-        this.specialization = (String) row[3];
+    public ActiveUserDTO(String username, String email, String role, String specialization) {
+        this.username = username;
+        this.email = email;
+        this.role = role;
+        this.specialization = specialization;
     }
 
     public String getUsername() {

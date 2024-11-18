@@ -1,15 +1,14 @@
-package org.elsveys.dto;
+package org.elsveys.dto.view;
 
 public class UserWorkloadDTO {
     private String username;
     private String specialization;
     private String taskName;
-    public UserWorkloadDTO(Object[] row){
-        this.username = (String) row[0];
-        this.specialization = (String) row[1];
-        this.taskName = (String) row[2];
+    public UserWorkloadDTO(String username, String specialization, String taskName) {
+        this.username = username;
+        this.specialization = specialization;
+        this.taskName = taskName;
     }
-
     public String getUsername() {
         return username;
     }

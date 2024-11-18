@@ -1,4 +1,4 @@
-package org.elsveys.dto;
+package org.elsveys.dto.view;
 
 public class ActiveTaskDTO {
     private String taskName;
@@ -6,11 +6,11 @@ public class ActiveTaskDTO {
     private String status;
     private String projectName;
 
-    public ActiveTaskDTO(Object[] row){
-        this.taskName = (String) row[0];
-        this.description = (String) row[1];
-        this.status = (String) row[2];
-        this.projectName = (String) row[3];
+    public ActiveTaskDTO(String taskName, String description, String status, String projectName){
+        this.taskName = taskName;
+        this.description = description;
+        this.status = status;
+        this.projectName = projectName;
     }
 
 
