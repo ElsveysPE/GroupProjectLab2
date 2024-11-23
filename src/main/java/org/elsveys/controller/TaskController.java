@@ -122,7 +122,7 @@ public class TaskController {
         Task updatedTask = taskService.updateTask(taskMapper.toTask(taskDTO));
 
         //????
-        assignmentService.deleteAssignmentsByTaskId(id);
+        //assignmentService.deleteAssignmentsByTaskId(id);
         List<Assignment> assignments = taskDTO.getAssignments();
         if(assignments != null) {
             for(Assignment assignment : assignments) {

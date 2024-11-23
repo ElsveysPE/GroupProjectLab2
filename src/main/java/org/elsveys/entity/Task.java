@@ -29,6 +29,8 @@ public class Task {
     private boolean isDeleted;
     @Column(name = "deleted_at")
     private LocalDate deletedAt;
+    @Column(name = "deadline", nullable = false)
+    private LocalDate deadline;
 
     public int getId() {
         return id;
@@ -84,5 +86,13 @@ public class Task {
 
     public void setProject(Project project) {
         this.project = project;
+    }
+
+    public LocalDate getDeadline() {
+        return deadline;
+    }
+
+    public void setDeadline(LocalDate deadline) {
+        this.deadline = deadline;
     }
 }

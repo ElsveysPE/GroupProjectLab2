@@ -6,6 +6,7 @@ import org.elsveys.entity.Assignment;
 import org.elsveys.enums.StatusTask;
 import org.springframework.security.access.prepost.PreAuthorize;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class TaskDTO {
@@ -14,6 +15,7 @@ public class TaskDTO {
     private String description;
     private StatusTask status;
     private Integer projectId;
+    private LocalDate deadline;
     private boolean deleted;
     private List<Assignment> assignments;
     private List<TaskReport> reports;
@@ -109,5 +111,13 @@ public class TaskDTO {
 
     public void setClarifications(List<TaskClarification> clarifications) {
         this.clarifications = clarifications;
+    }
+
+    public LocalDate getDeadline() {
+        return deadline;
+    }
+
+    public void setDeadline(LocalDate deadline) {
+        this.deadline = deadline;
     }
 }

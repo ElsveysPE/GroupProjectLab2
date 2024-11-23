@@ -17,8 +17,6 @@ public class Assignment {
     @ManyToOne
     @JoinColumn(name = "task_id", nullable = false)
     private Task task;
-    @Column(name = "deadline", nullable = false)
-    private LocalDate deadline;
     @Column(name = "is_deleted", nullable = false)
     private boolean isDeleted;
     @Column(name = "deleted_at")
@@ -46,14 +44,6 @@ public class Assignment {
 
     public void setTask(Task task) {
         this.task = task;
-    }
-
-    public LocalDate getDeadline() {
-        return deadline;
-    }
-
-    public void setDeadline(LocalDate deadline) {
-        this.deadline = deadline;
     }
 
     public boolean isDeleted() {

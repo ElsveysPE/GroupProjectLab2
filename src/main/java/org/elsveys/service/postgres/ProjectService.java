@@ -98,7 +98,7 @@ public class ProjectService {
 
     public List<ActiveTaskDTO> getAllActiveTasksFromProject(Integer id){
         List<Object[]> rows = entityManager
-                .createNativeQuery("SELECT * FROM get_active_tasks_on_project(:id);")
+                .createNativeQuery("SELECT * FROM get_active_tasks_on_project(:id)")
                 .setParameter("id", id)
                 .getResultList();
         return rows.stream()
